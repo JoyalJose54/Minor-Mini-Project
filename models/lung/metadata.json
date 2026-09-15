@@ -1,0 +1,73 @@
+{
+  "model_type": "lung_auscultation",
+  "architecture": "resnet18",
+  "version": "v1",
+  "classes": [
+    "Normal",
+    "Crackles",
+    "Wheezes",
+    "Crackles + Wheezes"
+  ],
+  "weights_file": "lung_resnet18_v1.pt",
+  "input_shape": [
+    1,
+    64,
+    "time_steps"
+  ],
+  "f_min_hz": 80.0,
+  "f_max_hz": 2000.0,
+  "sample_rate_hz": 4000,
+  "metrics": {
+    "accuracy": 0.4901315789473684,
+    "balanced_accuracy": 0.35870979648332935,
+    "macro_f1": 0.35241159704960134,
+    "macro_precision": 0.34985774756671273,
+    "macro_recall_sensitivity": 0.35870979648332935,
+    "per_class_sensitivity": [
+      0.6360078277886497,
+      0.34177215189873417,
+      0.3018867924528302,
+      0.15517241379310345
+    ],
+    "per_class_specificity": [
+      0.6084788029925187,
+      0.7955555555555556,
+      0.8709677419354839,
+      0.9227166276346604
+    ],
+    "per_class_f1": [
+      0.6545820745216515,
+      0.35526315789473684,
+      0.2644628099173554,
+      0.13533834586466165
+    ],
+    "confusion_matrix": [
+      [
+        325,
+        98,
+        55,
+        33
+      ],
+      [
+        108,
+        81,
+        30,
+        18
+      ],
+      [
+        38,
+        21,
+        32,
+        15
+      ],
+      [
+        11,
+        19,
+        19,
+        9
+      ]
+    ],
+    "roc_auc": 0.6385049814412688
+  },
+  "disclaimer": "Educational/research model. Not for clinical diagnosis."
+}

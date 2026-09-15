@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+
+# Audio Data & Large Datasets (Do NOT commit large data to git)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/heart/.gitkeep
+!data/raw/lung/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/heart/.gitkeep
+!data/processed/lung/.gitkeep
+data/spectrograms/*
+!data/spectrograms/.gitkeep
+!data/spectrograms/heart/.gitkeep
+!data/spectrograms/lung/.gitkeep
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.tar.gz
+*.zip
+
+# Trained Model Weights & Checkpoints (Store locally, commit metadata only)
+models/**/*.pt
+models/**/*.pth
+models/**/*.onnx
+!models/**/.gitkeep
+!models/**/metadata.json
+
+# Node / React Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

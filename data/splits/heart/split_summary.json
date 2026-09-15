@@ -1,0 +1,28 @@
+{
+  "domain": "heart",
+  "random_seed": 42,
+  "patients": {
+    "train": 611,
+    "val": 131,
+    "test": 132,
+    "total": 874
+  },
+  "samples": {
+    "train": 2095,
+    "val": 438,
+    "test": 474,
+    "total": 3007
+  },
+  "train_class_distribution": {
+    "Murmur Absent": 1662,
+    "Murmur Present": 433
+  },
+  "val_class_distribution": {
+    "Murmur Absent": 350,
+    "Murmur Present": 88
+  },
+  "test_class_distribution": {
+    "Murmur Absent": 379,
+    "Murmur Present": 95
+  }
+}

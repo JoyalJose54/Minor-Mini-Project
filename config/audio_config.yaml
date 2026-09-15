@@ -1,0 +1,93 @@
+# Digital Stethoscope Audio & Model Configuration
+# Standardized Biomedical Preprocessing Parameters
+
+project:
+  name: "digital-stethoscope-analysis"
+  version: "1.0.0"
+  random_seed: 42
+
+audio:
+  target_sample_rate: 4000
+  channels: 1
+  normalization_method: "peak"  # peak or rms
+  peak_target: 0.95
+
+dsp:
+  heart:
+    filter_type: "butterworth"
+    filter_order: 4
+    low_cutoff_hz: 25.0
+    high_cutoff_hz: 450.0
+    noise_reduction:
+      enabled: true
+      method: "spectral_gate"
+      stationary: true
+      attenuation_db: 6.0
+    segmentation:
+      duration_sec: 3.0
+      hop_sec: 1.5
+      inference_hop_sec: 1.5
+
+  lung:
+    filter_type: "butterworth"
+    filter_order: 4
+    low_cutoff_hz: 80.0
+    high_cutoff_hz: 1800.0
+    noise_reduction:
+      enabled: true
+      method: "spectral_gate"
+      stationary: true
+      attenuation_db: 6.0
+    segmentation:
+      duration_sec: 4.0
+      hop_sec: 2.0
+      inference_hop_sec: 2.0
+
+features:
+  spectrogram:
+    n_fft: 512
+    win_length: 512
+    hop_length: 128
+    n_mels: 64
+    power: 2.0
+    top_db: 80.0
+    heart:
+      f_min: 20.0
+      f_max: 1000.0
+    lung:
+      f_min: 80.0
+      f_max: 2000.0
+
+augmentation:
+  train_only: true
+  time_shift:
+    enabled: true
+    max_shift_sec: 0.2
+    prob: 0.5
+  amplitude_scale:
+    enabled: true
+    min_scale: 0.8
+    max_scale: 1.2
+    prob: 0.5
+  gaussian_noise:
+    enabled: true
+    snr_db: 25.0
+    prob: 0.3
+  specaugment:
+    enabled: true
+    time_mask_param: 16
+    freq_mask_param: 8
+
+models:
+  heart:
+    classes:
+      - "Murmur Absent"
+      - "Murmur Present"
+    target_metric: "macro_f1"
+  lung:
+    classes:
+      - "Normal"
+      - "Crackles"
+      - "Wheezes"
+      - "Crackles + Wheezes"
+    target_metric: "macro_f1"
